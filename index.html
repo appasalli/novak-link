@@ -121,7 +121,8 @@ body {
 .foot { padding: 18px 4px 0; display: flex; flex-direction: column; gap: 12px; }
 .contact { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .contact-text { display: flex; flex-direction: column; min-width: 0; }
-.contact-label { font-size: 12px; color: var(--ink-2); letter-spacing: 0.04em; }
+.contact-label { font-size: 12px; color: var(--ink-2); letter-spacing: 0.04em; margin: 0 0 -4px; }
+.contact-brand { font-size: 13px; color: var(--ink-2); }
 .contact-mail { font-family: var(--font-en); font-size: 15px; font-weight: 500; user-select: all; overflow-wrap: anywhere; }
 .copy {
   font: 600 13px/1 var(--font-ko);
@@ -201,12 +202,20 @@ body {
   </section>
 
   <footer class="foot">
+    <p class="contact-label">문의</p>
     <div class="contact">
       <div class="contact-text">
-        <span class="contact-label">문의</span>
-        <span class="contact-mail" id="mail">plibo@novak.co.kr</span>
+        <span class="contact-brand">아빠살림</span>
+        <span class="contact-mail">appasallim@novak.co.kr</span>
       </div>
-      <button class="copy" id="copy-mail" type="button">주소 복사</button>
+      <button class="copy" type="button">주소 복사</button>
+    </div>
+    <div class="contact">
+      <div class="contact-text">
+        <span class="contact-brand">플리보</span>
+        <span class="contact-mail">plibo@novak.co.kr</span>
+      </div>
+      <button class="copy" type="button">주소 복사</button>
     </div>
     <p class="legal">(주)노바크 · 경기도 화성시 동탄구 동탄첨단산업1로 27<br>금강펜테리움IX타워 B동 14층 1431호</p>
   </footer>
@@ -214,18 +223,21 @@ body {
 
 <script>
 (function () {
-  var btn = document.getElementById('copy-mail');
-  var mail = document.getElementById('mail');
-  function done(text) { btn.textContent = text; setTimeout(function () { btn.textContent = '주소 복사'; }, 1600); }
-  function selectText() {
-    var r = document.createRange(); r.selectNodeContents(mail);
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-  }
-  btn.addEventListener('click', function () {
-    var text = mail.textContent.trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done('복사했어요'); }, function () { selectText(); done('선택했어요'); });
-    } else { selectText(); done('선택했어요'); }
+  document.querySelectorAll('.contact').forEach(function (row) {
+    var btn = row.querySelector('.copy');
+    var mail = row.querySelector('.contact-mail');
+    if (!btn || !mail) return;
+    function done(text) { btn.textContent = text; setTimeout(function () { btn.textContent = '주소 복사'; }, 1600); }
+    function selectText() {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    btn.addEventListener('click', function () {
+      var text = mail.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done('복사했어요'); }, function () { selectText(); done('선택했어요'); });
+      } else { selectText(); done('선택했어요'); }
+    });
   });
 })();
 </script>
